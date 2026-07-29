@@ -18,6 +18,7 @@ class Assumptions
     private float $netDebt = 0.0;
     private float $sharesOutstanding = 1.0;
     private ?string $notes = null;
+    private float $currentPrice = 0.0;
 
     public static function fromArray(array $a): self
     {
@@ -34,6 +35,7 @@ class Assumptions
         $s->netDebt         = (float)($a['net_debt'] ?? 0);
         $s->sharesOutstanding = (float)($a['shares_outstanding'] ?? 1);
         $s->notes           = $a['assumptions_notes'] ?? null;
+        $s->currentPrice    = (float)($a['current_price'] ?? 0);
         if ($s->wacc <= $s->terminalGrowth) {
             throw CalculationException::invalidAssumption('wacc/terminal_growth', 'WACC must be greater than terminal growth.');
         }
@@ -52,4 +54,5 @@ class Assumptions
     public function getNetDebt(): float { return $this->netDebt; }
     public function getSharesOutstanding(): float { return $this->sharesOutstanding; }
     public function getNotes(): ?string { return $this->notes; }
+    public function getCurrentPrice(): float { return $this->currentPrice; }
 }

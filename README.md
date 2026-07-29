@@ -79,6 +79,6 @@ $years = $engine->project($assumptions);
 - Corporate Finance Institute — Valuation: https://corporatefinanceinstitute.com/resources/valuation/
 - Corporate Finance Institute — DCF Model Template: https://corporatefinanceinstitute.com/resources/templates/excel-models/dcf-model-template/
 - Corporate Finance Institute — DCF Model Training & Free Guide: https://corporatefinanceinstitute.com/resources/valuation/dcf-model-training-free-guide/
-- Corporate Finance Institute — Valuation in M&A: https://corporatefinanceinstitute.com/resources/valuation/mergers-acquisitives/
+- Corporate Finance Institute — Valuation in M&A: https://corporatefinanceinstitute.com/resources/valuation/mergers-acquisitions/
 - Corporate Finance Institute — M&A Process: https://corporatefinanceinstitute.com/resources/mergers-acquisitions-ma-process/
 - Corporate Finance Institute — LBO Model: https://corporatefinanceinstitute.com/resources/modeling/leveraged-buyout-lbo-model/

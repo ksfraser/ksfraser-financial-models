@@ -41,13 +41,13 @@ class DcfEngine
         $intrinsicPerShare = $a->getSharesOutstanding() > 0 ? ($equityValue / $a->getSharesOutstanding()) : 0.0;
 
         $upsidePct = null;
-        $currentPrice = 0.0; // requires caller to inject if they want upside
-        if ($currentPrice > 0) {
-            $upsidePct = (($intrinsicPerShare / $currentPrice) - 1.0) * 100.0;
+        if ($a->getCurrentPrice() > 0) {
+            $upsidePct = (($intrinsicPerShare / $a->getCurrentPrice()) - 1.0) * 100.0;
         }
 
         $recommendation = 'N/A';
-        if ($upsidePct !== null) {
+        if ($currentPrice > 0) {
+            $upsidePct = (($intrinsicPerShare / $currentPrice) - 1.0) * 100.0;
             if ($upsidePct > 20) $recommendation = 'Strong Buy';
             elseif ($upsidePct > 5) $recommendation = 'Buy';
             elseif ($upsidePct > -10) $recommendation = 'Hold';
@@ -57,7 +57,7 @@ class DcfEngine
 
         return Result::create(
             $fcfs, $pvFcfs, $sumPvFcf, $terminalValue, $pvTerminal,
-            $enterpriseValue, $equityValue, $intrinsicPerShare, $upsidePct, $recommendation
+            $enterpriseValue, $equityValue, $intrinsicPerShare, $upsidePct ?? null, $recommendation
         );
     }
 }
